@@ -1,0 +1,93 @@
+### 변수 설정
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### ===========================================
+### 제품 API 테스트
+### ===========================================
+
+### 1. 전체 제품 목록 조회(초기 상태, 404 Not Found 예상)
+GET {{baseUrl}}/api/products
+Accept: {{contentType}}
+
+### 2. 제품 생성 - 온도센서 모듈
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "온도센서 모듈 TS-100",
+  "code": "TS100",
+  "spec": "10mm x 10mm",
+  "unit": "EA"
+}
+
+### 3. 제품 생성 - 습도센서 모듈
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "습도센서 모듈 HS-200",
+  "code": "HS200",
+  "spec": "15mm x 15mm",
+  "unit": "EA"
+}
+
+### 4. 제품 생성 - 압력센서 모듈
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "압력센서 모듈 PS-300",
+  "code": "PS300",
+  "spec": "20mm x 20mm",
+  "unit": "BOX"
+}
+
+### 5. 제품 단건 조회 (ID=1)
+GET {{baseUrl}}/api/products/1
+Accept: {{contentType}}
+
+### 6. 제품 단건 조회 (ID=2)
+GET {{baseUrl}}/api/products/2
+Accept: {{contentType}}
+
+### 7. 전체 제품 목록 다시 조회 (생성된 제품 확인)
+GET {{baseUrl}}/api/products
+Accept: {{contentType}}
+
+### ===========================================
+### 검증(Validation) 테스트
+### ===========================================
+
+### 8. 제품명 누락 (400 Bad Request 예상)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "code": "TEST001",
+  "unit": "EA"
+}
+
+### 9. 제품 코드 형식 오류 (400 Bad Request 예상)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "테스트 제품",
+  "code": "test001",
+  "unit": "EA"
+}
+
+### 10. 중복 제품 코드 (500 Internal Server Error 예상)
+POST {{baseUrl}}/api/products
+Content-Type: {{contentType}}
+
+{
+  "name": "중복 테스트",
+  "code": "TS100",
+  "unit": "EA"
+}
+
+### 11. 존재하지 않는 제품 조회 (500 Internal Server Error 예상)
+GET {{baseUrl}}/api/products/999
+Accept: {{contentType}}

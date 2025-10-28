@@ -1,0 +1,13 @@
+/postgres-data/
+/data/
+
+idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+out/
+
+/backend/build/
+/backend/out/
+/backend/.gradle/
